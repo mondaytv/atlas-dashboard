@@ -26,7 +26,7 @@ ASSETS = {
         "name": "iShares € Govt Bond 1-3yr UCITS ETF",
         "short": "Titoli di Stato euro 1-3 anni",
         "isin": "IE00B14X4Q57",
-        "candidates": ["IBGS.MI", "IBGS.AS", "EUN6.DE", "IBGS.DE"],
+        "candidates": ["IBGS.MI", "IBGS.AS"],
     },
     "azioni": {
         "name": "Vanguard FTSE All-World UCITS ETF (USD) Accumulating",
@@ -75,7 +75,8 @@ def summarize(key, spec):
         weekly = rows[::5] + ([rows[-1]] if (len(rows) - 1) % 5 else [])
         return {"key": key, "name": spec["name"], "short": spec["short"], "isin": spec["isin"], "symbol": symbol,
                 "currency": "EUR", "price": round(price, 4), "date": date,
-                "return_1m_pct": back(30), "return_1y_pct": back(365), "max_drawdown_1y_pct": worst,
+                "return_1m_pct": back(30), "return_1y_pct": (price / rows[0][1] - 1) * 100,
+                "return_1y_from": rows[0][0], "max_drawdown_1y_pct": worst,
                 "history": [[d, round(c, 4)] for d, c in weekly], "errors": errors}
     return {"key": key, "name": spec["name"], "short": spec["short"], "isin": spec["isin"], "symbol": None,
             "price": None, "errors": errors}
