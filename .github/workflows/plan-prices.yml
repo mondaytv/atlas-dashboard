@@ -1,0 +1,50 @@
+name: ATLAS plan prices
+
+# Public repository: free Actions minutes. Publishes plan-prices.json on the
+# data branch once per trading day; on pull requests it only prints the result.
+on:
+  schedule:
+    - cron: "47 18 * * 1-5"
+  workflow_dispatch:
+  pull_request:
+    paths: ["plan-prices.py", ".github/workflows/plan-prices.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas-plan-prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: github.event_name != 'pull_request'
+        with:
+          ref: data
+          path: data
+      - name: Fetch plan prices
+        run: |
+          mkdir -p data
+          python3 source/plan-prices.py --output data/plan-prices.json
+      - name: Publish on the data branch
+        if: github.event_name != 'pull_request'
+        working-directory: data
+        run: |
+          git config user.name atlas-plan-prices
+          git config user.email atlas-plan-prices@users.noreply.github.com
+          git add plan-prices.json
+          if git diff --cached --quiet; then echo "No price change"; exit 0; fi
+          git commit -m "Update ATLAS plan prices"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:data; then exit 0; fi
+            git pull --rebase origin data
+          done
+          exit 1
