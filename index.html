@@ -782,7 +782,7 @@ function setWorkspacePage(page){
  const back=document.querySelector('.ios-back');if(back)back.hidden=!!meta.tab;
  const bar=document.querySelector('.bottom-nav'),current=bar?.querySelector('[aria-current=page]');if(bar&&current&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=Math.max(0,current.offsetLeft-(bar.clientWidth-current.offsetWidth)/2);
  document.querySelector('#workspaceTitle').textContent=meta.title;document.querySelector('#workspaceDescription').textContent=meta.description;document.querySelector('#workspaceCrumb').textContent=meta.label;
- document.querySelector('.workspace-chip').hidden=page==='laboratorio';
+ document.querySelector('.workspace-chip').hidden=page==='laboratorio'||page==='piano';
  if(dashboardData){document.querySelector('#strategies').hidden=page!=='models'||!dashboardData.strategies.some(s=>s.forward_enabled);document.querySelector('#replayLab').hidden=page!=='models'||!dashboardData.strategies.some(s=>!s.forward_enabled&&!s.experimental_enabled);applyModelFilters();}
  if(page==='laboratorio'||page==='ai')void refreshLaboratory();
  if(page==='segnali')void refreshSignalDay();
@@ -801,7 +801,7 @@ function applyModelFilters(){
 function initWorkspace(){
  const navLink=id=>`<a href="#${id}" data-workspace-nav="${id}">${workspaceIcon(id)}${workspacePages[id].label}</a>`;
  const nav=WORKSPACE_GROUPS.map(g=>`<div class="workspace-group">${g}</div>`+Object.keys(workspacePages).filter(id=>workspacePages[id].group===g).map(navLink).join('')).join('');
- document.body.insertAdjacentHTML('afterbegin',`<aside class="workspace-sidebar"><div class="workspace-logo"><span class="mark">△</span>ATLAS</div><div class="workspace-label">Workspace</div><nav class="workspace-nav" aria-label="Navigazione workspace">${nav}</nav><div class="workspace-footer"><b>Ambiente paper</b>Ricerca e simulazione<br>Nessun ordine reale</div></aside>`);
+ document.body.insertAdjacentHTML('afterbegin',`<aside class="workspace-sidebar"><div class="workspace-logo"><span class="mark">△</span>ATLAS</div><div class="workspace-label">Workspace</div><nav class="workspace-nav" aria-label="Navigazione workspace">${nav}</nav><div class="workspace-footer"><b>Nessun ordine automatico</b>Il piano ti dice cosa comprare<br>Gli esperimenti usano soldi finti</div></aside>`);
  document.querySelector('.bottom-nav').innerHTML=WORKSPACE_TABS.map(navLink).join('');
  document.querySelector('.topbar').insertAdjacentHTML('beforeend','<div class="workspace-breadcrumb">Workspace <b id="workspaceCrumb">Panoramica</b></div>');
  const live=document.querySelector('.topbar .live');live.before(document.querySelector('.workspace-breadcrumb'));
@@ -823,7 +823,7 @@ function initWorkspace(){
  const toolbar=document.createElement('div');toolbar.className='models-toolbar';toolbar.dataset.workspacePage='models';toolbar.innerHTML='<div class="models-filters" aria-label="Filtra modelli"><button type="button" class="active" data-model-filter="all">Tutti</button><button type="button" data-model-filter="open">Con posizioni</button><button type="button" data-model-filter="ai">Agente IA</button></div><input id="modelSearch" class="models-search" type="search" placeholder="Cerca un modello…" aria-label="Cerca un modello">';
  document.querySelector('#strategies').before(toolbar);
  const filterEmpty=document.createElement('div');filterEmpty.className='empty-model-filter';filterEmpty.id='modelFilterEmpty';filterEmpty.hidden=true;filterEmpty.dataset.workspacePage='models';filterEmpty.textContent='Nessun modello corrisponde alla ricerca.';document.querySelector('#replayLab').after(filterEmpty);
- main.insertAdjacentHTML('beforeend','<footer class="app-footnote"><span>ATLAS · Research workspace</span><span>Capitale simulato · I risultati passati non prevedono quelli futuri</span></footer>');
+ main.insertAdjacentHTML('beforeend','<footer class="app-footnote"><span>ATLAS non compra e non vende mai da solo: il piano ti dice cosa comprare, compri tu dal tuo broker.</span><span>Esperimenti con soldi finti · I risultati passati non prevedono quelli futuri</span></footer>');
  document.addEventListener('click',event=>{
   const navLink=event.target.closest('[data-workspace-nav]');if(navLink){event.preventDefault();location.hash=navLink.dataset.workspaceNav;setWorkspacePage(navLink.dataset.workspaceNav);window.scrollTo({top:0,behavior:'instant'});return}
   const filter=event.target.closest('[data-model-filter]');if(filter){workspaceFilter=filter.dataset.modelFilter;writePreference('filter',workspaceFilter);applyModelFilters();return}
@@ -1843,7 +1843,7 @@ const PLAN_PROFILES={
 // Yearly return hypotheses per asset class (pessimistic, middle, optimistic). Hypotheses, not forecasts.
 const PLAN_RATES={monetario:[0.5,2,3],obbligazioni:[-1,2.5,4],azioni:[-15,6,12]};
 let planPrices=null,planRequest=null,planEdit=null;
-function planDefault(){return{version:1,profile:'prudente',monthly:150,years:3,fractional:false,holdings:{monetario:0,obbligazioni:0,azioni:0},cash:0,contributed:0,log:[],created:new Date().toISOString().slice(0,10)}}
+function planDefault(){return{version:1,profile:'prudente',monthly:100,years:3,fractional:false,holdings:{monetario:0,obbligazioni:0,azioni:0},cash:0,contributed:0,log:[],created:new Date().toISOString().slice(0,10)}}
 function planLoad(){try{const v=JSON.parse(localStorage.getItem(PLAN_KEY)||'null');if(v&&v.version===1)return{...planDefault(),...v,holdings:{...planDefault().holdings,...(v.holdings||{})}}}catch(e){}return planDefault()}
 function planSave(p){try{localStorage.setItem(PLAN_KEY,JSON.stringify(p))}catch(e){}}
 let planState=planLoad();
@@ -1886,7 +1886,7 @@ function renderPlan(){
  const buyRows=PLAN_ASSETS.filter(([k])=>buys[k]>0).map(([k,label])=>{const a=planPrices.assets[k];return '<div class="plan-buy"><span class="plan-dot" style="--c:'+PLAN_ASSETS.find(x=>x[0]===k)[3]+'"></span><div><b>Compra '+planNum(buys[k],4)+(buys[k]===1?' quota':' quote')+' di '+labEscape(label)+'</b><small>'+labEscape(a.name)+' · ISIN '+labEscape(a.isin)+'</small></div><strong>≈ '+euro(buys[k]*a.price)+'</strong></div>'}).join('');
  const total=PLAN_ASSETS.reduce((s,[k])=>s+(planPrice(k)||0)*(Number(p.holdings[k])||0),0);
  const holdRows=PLAN_ASSETS.map(([k,label,desc,col])=>{const a=planPrices?.assets?.[k]||{},q=Number(p.holdings[k])||0,v=(a.price||0)*q,share=total?v/total*100:0;
-  return '<div class="plan-hold" data-plan-asset="'+k+'"><div class="plan-hold-top"><span class="plan-dot" style="--c:'+col+'"></span><div class="plan-hold-name"><b>'+labEscape(label)+'</b><small>'+labEscape(desc)+'</small></div><div class="plan-hold-val"><b>'+euro(v)+'</b><small>'+planNum(q,4)+' quote</small></div></div>'+
+  return '<div class="plan-hold" data-plan-asset="'+k+'"><div class="plan-hold-top"><span class="plan-dot" style="--c:'+col+'"></span><div class="plan-hold-name"><b>'+labEscape(label)+'</b><small>'+labEscape(desc)+'</small></div><div class="plan-hold-val"><b>'+euro(v)+'</b><small>'+planNum(q,4)+(q===1?' quota':' quote')+'</small></div></div>'+
   '<div class="plan-bar" role="img" aria-label="'+labEscape(label)+': '+Math.round(share)+'% ora, obiettivo '+w[k]+'%"><i style="width:'+Math.min(100,share).toFixed(1)+'%;background:'+col+'"></i><em style="left:'+w[k]+'%"></em></div>'+
   '<p class="plan-hold-meta">Ora '+Math.round(share)+'% · obiettivo '+w[k]+'%'+(a.price?' · prezzo '+euro(a.price)+' · 1 anno '+(Number.isFinite(a.return_1y_pct)?(a.return_1y_pct>0?'+':'')+pct(a.return_1y_pct)+'%':'n/d')+' · <span class="plan-dd">caduta peggiore in un anno -'+pct(a.max_drawdown_1y_pct)+'%</span>':' · prezzo in arrivo')+'</p>'+
   (planEdit===k?'<form class="plan-edit" data-plan-edit="'+k+'"><label>Quote che possiedi<input type="number" inputmode="decimal" step="any" min="0" value="'+q+'" name="qty"></label><button type="submit">Salva</button><button type="button" data-plan-cancel>Annulla</button></form>':'<button class="plan-link" type="button" data-plan-editbtn="'+k+'">Correggi quote</button>')+'</div>'}).join('');
@@ -1906,14 +1906,14 @@ function renderPlan(){
   '<h2 class="ios-list-title">Impostazioni</h2><div class="ios-list plan-card plan-pad">'+
    '<div class="segmented plan-profiles" role="group" aria-label="Profilo">'+Object.entries(PLAN_PROFILES).map(([k,v])=>'<button type="button" data-plan-profile="'+k+'" class="'+(p.profile===k?'active':'')+'" aria-pressed="'+(p.profile===k)+'">'+v.label+'</button>').join('')+'</div>'+
    '<p class="lab-note">'+labEscape(prof.why)+' Composizione: '+PLAN_ASSETS.map(([k,l])=>w[k]+'% '+l).join(', ')+'.</p>'+warn+
-   '<form class="plan-settings" data-plan-settings><label>Al mese (€)<input type="number" inputmode="decimal" min="0" step="10" name="monthly" value="'+p.monthly+'"></label><label>Anni<input type="number" inputmode="decimal" min="1" max="40" step="1" name="years" value="'+p.years+'"></label><label class="plan-check"><input type="checkbox" name="fractional"'+(p.fractional?' checked':'')+'> Il mio broker vende frazioni di quota</label><button type="submit">Salva</button></form></div>'+
+   '<form class="plan-settings" data-plan-settings><label>Al mese (€)<input type="number" inputmode="decimal" min="0" step="10" name="monthly" value="'+p.monthly+'"></label><label>Anni<input type="number" inputmode="decimal" min="1" max="40" step="1" name="years" value="'+p.years+'"></label><label>Versato finora (€)<input type="number" inputmode="decimal" min="0" step="any" name="contributed" value="'+(Number(p.contributed)||0)+'"></label><label class="plan-check"><input type="checkbox" name="fractional"'+(p.fractional?' checked':'')+'> Il mio broker vende frazioni di quota</label><button type="submit">Salva</button></form></div>'+
   '<h2 class="ios-list-title">Le regole del piano</h2><div class="ios-list">'+[
    ['1','Prima un cuscinetto','Tieni da parte 3 mesi di spese su un conto, fuori dal piano.'],
    ['2','Ogni mese, la stessa cifra','Non serve indovinare il momento giusto.'],
    ['3','Non vendere quando scende','Si vende solo se ti servono i soldi, mai per paura.'],
    ['4','Costi bassi','Scegli un broker con piani di accumulo su ETF senza commissioni.'],
    ['5','Una volta l’anno','Ricontrolla profilo e cifra: la vita cambia.']].map(([n,t,s])=>'<div class="ios-row plan-rule"><span class="ios-icon" style="--c:var(--blue)"><b>'+n+'</b></span><span class="ios-row-text"><b>'+t+'</b><small>'+s+'</small></span><span></span><span></span></div>').join('')+'</div>'+
-  '<h2 class="ios-list-title">I tuoi dati</h2><div class="ios-list plan-card plan-pad"><p class="lab-note">Salvati solo in questo browser. Copia il backup per usarli su un altro dispositivo.</p><div class="plan-actions"><button type="button" data-plan-export>Copia backup</button><button type="button" data-plan-import>Incolla backup</button><button type="button" class="plan-danger" data-plan-reset>Azzera</button></div>'+(p.log.length?'<p class="lab-note">Ultimi acquisti: '+p.log.slice(-3).reverse().map(l=>labEscape(l.date)+' '+euro(l.amount)).join(' · ')+'</p>':'')+'</div>'+
+  '<h2 class="ios-list-title">I tuoi dati</h2><div class="ios-list plan-card plan-pad"><p class="lab-note">Salvati solo in questo browser. Copia il backup per usarli su un altro dispositivo. Se hai già degli ETF, inserisci le quote con “Correggi quote” e quanto hai versato nelle impostazioni.</p><div class="plan-actions"><button type="button" data-plan-export>Copia backup</button><button type="button" data-plan-import>Incolla backup</button><button type="button" class="plan-danger" data-plan-reset>Azzera</button></div>'+(p.log.length?'<p class="lab-note">Ultimi acquisti: '+p.log.slice(-3).reverse().map(l=>labEscape(l.date)+' '+euro(l.amount)).join(' · ')+'</p>':'')+'</div>'+
   '<a class="ios-list plan-exp" href="#overview" data-workspace-nav="overview"><span class="ios-icon" style="--c:var(--gray)"><svg viewBox="0 0 24 24">'+workspaceIcons.overview+'</svg></span><span class="ios-row-text"><b>Esperimenti</b><small>I bot di trading restano in prova con soldi finti, separati dal piano.</small></span><span class="ios-chev">›</span></a>'+
   '<p class="lab-note plan-legal">Non è una consulenza finanziaria personalizzata. Gli ETF sono esempi comuni per ciascuna categoria: prima di comprare verifica il documento KID, i costi e la disponibilità sul tuo broker. I rendimenti passati non garantiscono quelli futuri.</p>';
 }
@@ -1929,7 +1929,7 @@ function planHandle(event){
 }
 function planSubmit(event){
  const f=event.target;
- if(f.matches('[data-plan-settings]')){event.preventDefault();const d=new FormData(f);planState.monthly=Math.max(0,Number(d.get('monthly'))||0);planState.years=Math.min(40,Math.max(1,Number(d.get('years'))||3));planState.fractional=d.get('fractional')==='on';planSave(planState);renderPlan();return}
+ if(f.matches('[data-plan-settings]')){event.preventDefault();const d=new FormData(f);planState.monthly=Math.max(0,Number(d.get('monthly'))||0);planState.years=Math.min(40,Math.max(1,Number(d.get('years'))||3));planState.fractional=d.get('fractional')==='on';planState.contributed=Math.max(0,Number(d.get('contributed'))||0);planSave(planState);renderPlan();return}
  if(f.matches('[data-plan-edit]')){event.preventDefault();const k=f.dataset.planEdit,q=Math.max(0,Number(new FormData(f).get('qty'))||0);planState.holdings[k]=q;planEdit=null;planSave(planState);renderPlan()}
 }
 async function refreshPlan(){
