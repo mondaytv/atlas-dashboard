@@ -273,10 +273,18 @@ def dispatch_discovered(proposals, previous, now):
     if proposals.get("version") != "atlas-discovery-v1" or not proposals.get("candidates"):
         return "NO_SAVED_CANDIDATE", previous.get("last_admission_request")
     try:
-        request = Request("https://api.github.com/repos/mondaytv/atlas-dashboard/contents/research.json?ref=research&t="+str(now),
-                          headers={"User-Agent": "ATLAS-PAPER-Admission-Relay/1", "Accept": "application/vnd.github.raw+json"})
-        with urlopen(request, timeout=8) as response:
-            report = json.load(response)
+        report = None
+        for url in ("https://raw.githubusercontent.com/mondaytv/atlas-bot/research-state/research.json?t="+str(now),
+                    "https://raw.githubusercontent.com/mondaytv/atlas-dashboard/research/research.json?t="+str(now)):
+            try:
+                with urlopen(Request(url, headers={"User-Agent": "ATLAS-PAPER-Admission-Relay/1"}), timeout=8) as response:
+                    candidate = json.load(response)
+            except (OSError, ValueError):
+                continue
+            if report is None or str(candidate.get("generated_at", "")) > str(report.get("generated_at", "")):
+                report = candidate
+        if report is None:
+            raise OSError("No research report reachable")
         lane = report["screening_paper"]
         accounts = lane["accounts"]
         if any(row.get("position") or row.get("status") not in {"RETIRED", "RESEARCH_STOPPED"} for row in accounts):
