@@ -50,7 +50,8 @@ jobs:
         id: watch
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.ATLAS_TRIGGER_TOKEN }}
+          # Read-only token of this repository: the engine repository is public.
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git -C snapshots config user.name atlas-research-watch

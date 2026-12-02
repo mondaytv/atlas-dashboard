@@ -10,7 +10,11 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-REPORT = "https://raw.githubusercontent.com/mondaytv/atlas-dashboard/research/research.json"
+# The engine repository publishes the report itself; the old mirror is a fallback.
+REPORTS = (
+    "https://raw.githubusercontent.com/mondaytv/atlas-bot/research-state/research.json",
+    "https://raw.githubusercontent.com/mondaytv/atlas-dashboard/research/research.json",
+)
 KRAKEN = "https://api.kraken.com/0/public/OHLC"
 DECISION_SECONDS = 4 * 3600
 CHECK_SECONDS = 30 * 60
@@ -39,6 +43,18 @@ def market_check(pair, now):
         return {"state": "READY" if last == expected else "WAITING_CANDLE", "last_closed_candle": iso(last) if last is not None else None}
     except (OSError, ValueError, TypeError, KeyError, IndexError, StopIteration):
         return {"state": "UNAVAILABLE", "last_closed_candle": None}
+
+
+def newest_report(now):
+    reports = []
+    for url in REPORTS:
+        try:
+            reports.append(fetch(url + "?t=" + str(now)))
+        except (OSError, ValueError):
+            continue
+    if not reports:
+        raise OSError("No research report reachable")
+    return max(reports, key=lambda report: str(report.get("generated_at", "")))
 
 
 def request_research():
@@ -71,6 +87,10 @@ def observe(now, get_report, check_market, dispatch, last_dispatch=None):
             status = "RESEARCH_DATA_INCOMPLETE" if report.get("errors") else "UP_TO_DATE"
         elif not ready:
             status = "WAITING_FOR_MARKET"
+        elif dispatch is None:
+            # Research now runs on its own 4-hour schedule in the public engine
+            # repository: nothing to dispatch, no token needed.
+            status = "SCHEDULED_RUN_PENDING"
         elif last_dispatch is not None and last_dispatch // DECISION_SECONDS >= now // DECISION_SECONDS:
             # One request per 4-hour window. Retrying every 30 minutes spent the
             # private repository's Actions minutes whenever the run could not start.
@@ -105,7 +125,7 @@ def main():
             last_dispatch = datetime.fromisoformat(previous["last_dispatch_at"]).timestamp()
         elif previous.get("status") == "DISPATCH_REQUESTED":
             last_dispatch = previous_check
-    snapshot = observe(now, lambda: fetch(REPORT + "?t=" + str(now)), market_check, request_research, last_dispatch)
+    snapshot = observe(now, lambda: newest_report(now), market_check, None, last_dispatch)
     pending = args.output.with_suffix(".tmp")
     pending.write_text(json.dumps(snapshot, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     pending.replace(args.output)

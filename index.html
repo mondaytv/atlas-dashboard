@@ -550,9 +550,20 @@ const pct=n=>new Intl.NumberFormat('it-IT',{minimumFractionDigits:2,maximumFract
 const shortDate=value=>new Intl.DateTimeFormat('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(value));
 const DATA_REFRESH_MS=30000,CHART_REFRESH_MS=30000;
 let sp500Last=null,dashboardData=null,sp500Loaded=false,activityView='open',loadPromise=null,chartRefreshActive=false,loadTimer=null,chartTimer=null,syncTimer=null,aiNarrationTimer=null,nextDataRefreshAt=0,lastSuccessfulDataAt=0;
+// Engine files are read straight from the public engine repository (no token, no copy step);
+// the old copy on this repository's data branch stays as a fallback. The newest one wins.
+const ENGINE_FILES=new Set(['strategies.json','sp500.json','bluechip.json','equity_history.json']);
+function stampOf(v){const t=Date.parse(v?.generated_at??v?.updated_at??v?.points?.at?.(-1)?.ts??'');return Number.isFinite(t)?t:0}
+async function fetchJson(url){const r=await fetch(url+(url.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function fetchNewest(urls){
+ const got=(await Promise.allSettled(urls.map(fetchJson))).filter(x=>x.status==='fulfilled').map(x=>x.value);
+ if(!got.length)throw new Error('No source available');
+ return got.sort((a,b)=>stampOf(b)-stampOf(a))[0];
+}
 async function fetchState(name){
- const raw=`https://raw.githubusercontent.com/mondaytv/atlas-dashboard/data/${name}?t=${Date.now()}`;
- try{const r=await fetch(raw,{cache:'no-store'});if(!r.ok)throw new Error('raw state');return r.json();}
+ const urls=[`https://raw.githubusercontent.com/mondaytv/atlas-dashboard/data/${name}`];
+ if(ENGINE_FILES.has(name))urls.unshift(`https://raw.githubusercontent.com/mondaytv/atlas-bot/main/dashboard/${name}`);
+ try{return await fetchNewest(urls)}
  catch(rawError){const r=await fetch(`./${name}?t=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw rawError;return r.json();}
 }
 function pnlClass(value){return Number(value)>=0?'pos':'neg'}
@@ -937,7 +948,7 @@ function exportClosedTrades(){
 }
 
 
-const LAB_REPORT_URL='https://raw.githubusercontent.com/mondaytv/atlas-dashboard/research/research.json';
+const LAB_REPORT_URL='https://raw.githubusercontent.com/mondaytv/atlas-dashboard/research/research.json',LAB_REPORT_ENGINE_URL='https://raw.githubusercontent.com/mondaytv/atlas-bot/research-state/research.json';
 const LAB_WATCH_URL='https://raw.githubusercontent.com/mondaytv/atlas-dashboard/research-monitor/monitor.json';
 const LAB_SCREENING_PULSE_URL='https://raw.githubusercontent.com/mondaytv/atlas-dashboard/research-monitor/screening-5m.json';
 const LAB_SCREENING_PULSE_API='https://api.github.com/repos/mondaytv/atlas-dashboard/contents/screening-5m.json?ref=research-monitor';
@@ -2399,10 +2410,10 @@ async function refreshLaboratory(){
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),8000);
   try{
-   const response=await fetch(LAB_REPORT_URL+'?t='+Date.now(),{cache:'no-store',signal:controller.signal});
-   if(response.status===404&&!labSnapshot){setLabStatus('missing','Report non ancora disponibile');return;}
-   if(!response.ok)throw new Error('Report non disponibile');
-   const report=await response.json();
+   const reports=(await Promise.allSettled([LAB_REPORT_ENGINE_URL,LAB_REPORT_URL].map(u=>fetch(u+'?t='+Date.now(),{cache:'no-store',signal:controller.signal}).then(r=>r.ok?r.json():Promise.reject(new Error('HTTP '+r.status)))))).filter(x=>x.status==='fulfilled').map(x=>x.value);
+   if(!reports.length&&!labSnapshot){setLabStatus('missing','Report non ancora disponibile');return;}
+   if(!reports.length)throw new Error('Report non disponibile');
+   const report=reports.sort((x,y)=>(Date.parse(y?.generated_at)||0)-(Date.parse(x?.generated_at)||0))[0];
    const stamp=Date.parse(report?.generated_at);
    if(report?.schema!==1||report.paper_only!==true||report.mode!=='ISOLATED_AUTONOMOUS_PAPER_RESEARCH'||!Number.isFinite(stamp)||!Array.isArray(report.shadow))throw new Error('Report non valido');
    if(labSnapshot&&stamp<Date.parse(labSnapshot.generated_at)){
