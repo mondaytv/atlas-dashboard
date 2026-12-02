@@ -352,6 +352,13 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
 
 #bluechipDemo>.lab-lead h2,#sp500Demo .sp500-kicker{display:none!important}
 #hq{margin:0!important}
+.exam-verdict{background:var(--surface);border-radius:var(--radius);padding:14px 16px;margin:0 0 12px;font-size:15px;line-height:21px;color:var(--muted)}.exam-verdict b{color:var(--text);display:block;margin-bottom:2px}.exam-verdict.ok{background:rgba(48,209,88,.14)}.exam-verdict.ok b{color:var(--mint)}
+.exam-list{overflow:hidden}.exam-row{border-bottom:.5px solid var(--line)}.exam-row:last-child{border-bottom:0}.exam-row summary{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;cursor:pointer}
+.exam-score{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--fill);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}.exam-score.ok{background:rgba(48,209,88,.2);color:var(--mint)}
+.exam-name b{display:block;font-size:17px;font-weight:600}.exam-name small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.exam-pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--fill);color:var(--muted);white-space:nowrap}.exam-pill.ok{background:rgba(48,209,88,.18);color:var(--mint)}
+.exam-row ul{list-style:none;margin:0;padding:0 16px 6px 72px}.exam-row li{font-size:14px;line-height:20px;padding:3px 0}.exam-row li span{display:inline-block;width:20px;font-weight:700}.exam-row li.ok span{color:var(--mint)}.exam-row li.no span{color:var(--red)}.exam-row li em{font-style:normal;color:var(--muted);margin-left:4px}
+.exam-open{display:block;padding:0 16px 12px 72px}.hq-title{margin-top:28px!important}
 .plan-hero{margin-bottom:22px}.plan-card{overflow:hidden}.plan-pad{padding:14px 16px!important}.ios-list.plan-pad{padding:14px 16px!important}
 .plan-buy{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 16px;border-bottom:.5px solid var(--line)}
 .plan-buy b{display:block;font-size:17px;font-weight:600}.plan-buy small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.plan-buy strong{font-size:17px;font-variant-numeric:tabular-nums}
@@ -1608,7 +1615,58 @@ function hqCard(d){
  const title=a?a.name:'Capo',lines=a?a.lines:hqBossLines(d),role=a?a.role:'boss',mood=a?a.mood:(!d.ready?'missing':d.delta>=0?'ok':'wait');
  card.innerHTML='<div class="hq-card-head">'+squadPuppet(role).replace('class="p-mouth"','class="p-mouth" d="'+squadMouths[mood]+'"')+'<div><b>'+labEscape(title)+'</b><span>'+(a?(a.research?'Test di ricerca':'Conto virtuale'):'Coordina la sede')+'</span></div></div><ul>'+lines.map(l=>'<li>'+labEscape(l)+'</li>').join('')+'</ul>'+(a?'<a class="hq-open" href="#'+a.id+'" data-workspace-nav="'+a.id+'">Apri '+labEscape(workspacePages[a.id]?.title||a.name)+' ›</a>':'');
 }
+// ---- Esame d'ingresso: a strategy may touch real money only after passing every check on fake money.
+const EXAM={days:28,maxDrawdown:10,cryptoTrades:5};
+function examDays(since){const t=Date.parse(since);return Number.isFinite(t)?Math.floor((Date.now()-t)/86400000):0}
+function examCheck(ok,label,detail){return{ok:!!ok,label,detail}}
+function examRows(){
+ const rows=[];
+ const hist=equityHistory?.points,last=hist?.at?.(-1),start=equityHistory?.baseline?.t||hist?.[0]?.t;
+ const cap=Number(equityHistory?.benchmark_capital)||1000;
+ (dashboardData?.strategies||[]).filter(s=>s.active!==false).forEach(s=>{
+  const init=Number(s.initial_capital)||1000,pnl=Number(s.equity)-init,days=examDays(start);
+  const bench=last?Math.max(Number(last.btc_hold)-cap,Number(last.basket_hold)-cap)*init/cap:null;
+  const dd=Number(s.max_drawdown_pct),trades=Number(s.closed_trades)||0;
+  rows.push({area:'Crypto',name:s.name||s.id,href:'models',pnl,pct:pnl/init*100,checks:[
+   examCheck(days>=EXAM.days,'Prova di almeno '+EXAM.days+' giorni',days+' giorni'),
+   examCheck(pnl>0,'Guadagno dopo i costi',labMoney(pnl,true)),
+   examCheck(bench!=null&&pnl>bench,'Meglio del compra e tieni',bench==null?'confronto n/d':'compra e tieni '+labMoney(bench,true)),
+   examCheck(Number.isFinite(dd)&&dd<EXAM.maxDrawdown,'Calo massimo sotto il '+EXAM.maxDrawdown+'%',Number.isFinite(dd)?'-'+pct(dd)+'%':'n/d'),
+   examCheck(trades>=EXAM.cryptoTrades,'Almeno '+EXAM.cryptoTrades+' operazioni chiuse',trades+' chiuse')]});
+ });
+ const bc=typeof bluechipSnapshot!=='undefined'?bluechipSnapshot:null,fb=bc?.forward_benchmarks;
+ if(bc){const pnl=Number(bc.pnl),days=examDays(fb?.since),rivals=[fb?.equal_weight_18?.pnl,fb?.sp500_fund?.pnl].filter(Number.isFinite),dd=Number(bc.max_drawdown_pct);
+  const reviewed=fb?.since&&bc.last_rebalance_month&&bc.last_rebalance_month>fb.since.slice(0,7);
+  rows.push({area:'Azioni',name:'Azioni blue chip',href:'azioni',pnl,pct:pnl/(Number(bc.capital)||200)*100,checks:[
+   examCheck(days>=EXAM.days,'Prova di almeno '+EXAM.days+' giorni',days+' giorni'),
+   examCheck(pnl>0,'Guadagno dopo i costi',labMoney(pnl,true)),
+   examCheck(rivals.length&&rivals.every(x=>pnl>x),'Meglio del compra e tieni',rivals.length?'18 aziende '+labMoney(fb.equal_weight_18?.pnl,true)+' · fondo S&P 500 '+labMoney(fb.sp500_fund?.pnl,true):'confronto n/d'),
+   examCheck(Number.isFinite(dd)&&dd<EXAM.maxDrawdown,'Calo massimo sotto il '+EXAM.maxDrawdown+'%',Number.isFinite(dd)?'-'+pct(dd)+'%':'n/d'),
+   examCheck(reviewed,'Almeno una revisione mensile',reviewed?'fatta':'non ancora')]})}
+ const v3=trendV3Snapshot,k=v3?.tiers?.kraken;
+ if(k?.accounts){const days=examDays(v3.market_started_at),bh=Number(k.summary?.buy_hold_pnl_eur_per_100);
+  Object.values(k.accounts).forEach(a=>{const pnl=Number(a.metrics?.net_pnl_eur),closed=Number(a.metrics?.closed_trades)||0;
+   rows.push({area:'Test V3',name:'V3 · '+(a.label||'conto'),href:'v3',pnl,pct:null,checks:[
+    examCheck(days>=EXAM.days,'Prova di almeno '+EXAM.days+' giorni',days+' giorni'),
+    examCheck(pnl>0,'Guadagno dopo i costi',labMoney(pnl,true)),
+    examCheck(Number.isFinite(bh)&&pnl>bh,'Meglio del compra e tieni',Number.isFinite(bh)?'compra e tieni '+labMoney(bh,true)+' per 100 €':'confronto n/d'),
+    examCheck(closed>=EXAM.cryptoTrades,'Almeno '+EXAM.cryptoTrades+' operazioni chiuse',closed+' chiuse')]})})}
+ rows.forEach(r=>{r.passed=r.checks.filter(c=>c.ok).length;r.ready=r.passed===r.checks.length});
+ return rows.sort((a,b)=>(b.ready-a.ready)||(b.passed-a.passed)||((b.pnl||0)-(a.pnl||0)));
+}
+function renderExam(){
+ const root=document.getElementById('examRoot');if(!root)return;
+ const rows=examRows();
+ if(!rows.length){root.innerHTML='<h2 class="ios-list-title">Esame d’ingresso ai soldi veri</h2><div class="ios-list plan-pad"><p class="lab-note">Caricamento dei conti…</p></div>';return}
+ const ready=rows.filter(r=>r.ready);
+ const head=ready.length?'<p class="exam-verdict ok"><b>'+ready.length+(ready.length===1?' strategia ha superato':' strategie hanno superato')+' l’esame.</b> Può passare ai soldi veri con un massimo di 100 €, stop automatico a -10% e un tasto per fermare tutto.</p>':'<p class="exam-verdict"><b>Nessuna strategia ha ancora superato l’esame.</b> Finché è così, ATLAS non tocca soldi veri: è la protezione che volevamo.</p>';
+ const best=rows[0];
+ root.innerHTML='<h2 class="ios-list-title">Esame d’ingresso ai soldi veri</h2>'+head+
+  '<div class="ios-list exam-list">'+rows.map((r,i)=>'<details class="exam-row"'+(i===0?' open':'')+'><summary><span class="exam-score'+(r.ready?' ok':'')+'">'+r.passed+'/'+r.checks.length+'</span><span class="exam-name"><b>'+labEscape(r.name)+'</b><small>'+labEscape(r.area)+' · '+labMoney(r.pnl,true)+(Number.isFinite(r.pct)?' ('+(r.pct>0?'+':'')+pct(r.pct)+'%)':'')+'</small></span><span class="exam-pill'+(r.ready?' ok':'')+'">'+(r.ready?'Promossa':'Non ancora')+'</span></summary><ul>'+r.checks.map(c=>'<li class="'+(c.ok?'ok':'no')+'"><span aria-hidden="true">'+(c.ok?'✓':'✗')+'</span>'+labEscape(c.label)+' <em>'+labEscape(c.detail)+'</em></li>').join('')+'</ul><a class="plan-link exam-open" href="#'+r.href+'" data-workspace-nav="'+r.href+'">Apri '+labEscape(workspacePages[r.href]?.title||r.area)+' ›</a></details>').join('')+'</div>'+
+  '<p class="ios-list-note">Regole uguali per tutti, fissate prima: '+EXAM.days+' giorni di prova, guadagno dopo i costi, meglio del compra e tieni, calo massimo sotto il '+EXAM.maxDrawdown+'%, abbastanza operazioni da non essere fortuna. Si ricontrolla da solo a ogni aggiornamento.</p>';
+}
 function renderHQ(force=false){
+ renderExam();
  const box=document.getElementById('hqScene');if(!box)return;
  const d=hqData(),key=JSON.stringify([d.areas.map(a=>[a.id,a.mood,a.eq,a.note,a.lines]),d.eq,d.at,hqSelected,MOBILE_MQ.matches]);
  if(!force&&key===hqKey)return;hqKey=key;
@@ -1625,7 +1683,7 @@ function initHQ(){
 function initOverviewLayout(){
  const heading=document.querySelector('.workspace-heading');
  const hq=document.createElement('section');hq.id='hq';hq.className='section';hq.dataset.workspacePage='overview';
- hq.innerHTML='<div id="hqScene" class="office hq-office"></div><div id="hqCard" class="hq-card" aria-live="polite"></div>';
+ hq.innerHTML='<div id="examRoot"></div><h2 class="ios-list-title hq-title">La sede</h2><div id="hqScene" class="office hq-office"></div><div id="hqCard" class="hq-card" aria-live="polite"></div>';
  heading.after(hq);
  // Everything about the seven crypto models belongs on the Crypto page.
  const toolbar=document.querySelector('.models-toolbar');
