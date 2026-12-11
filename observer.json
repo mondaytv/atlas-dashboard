@@ -2,31 +2,35 @@
   "advisory_only": true,
   "auto_entry_enabled": false,
   "check_interval_minutes": 5,
-  "cycles": 6806,
+  "cycles": 6807,
   "entry_reviews": [
     {
       "candle_at": "2026-12-11T00:00:00+00:00",
-      "checked_at": "2026-12-11T05:20:27+00:00",
+      "checked_at": "2026-12-11T05:25:26+00:00",
       "entry_plan": {
-        "entry_price": 43329.6642,
-        "exit_ratio": 0.9997919223280354,
+        "entry_price": 0.032636526,
+        "exit_ratio": 0.9947186200523641,
         "horizon_bars": 24,
-        "hypothesis_only": true,
+        "hypothesis_only": false,
         "interval_minutes": 240,
-        "mid": 43320.65,
-        "stop": 41139.19277142857,
-        "symbol": "XBT",
-        "target": 48805.84277142857
+        "mid": 0.032465,
+        "stop": 0.029223668857142854,
+        "symbol": "SAPIEN",
+        "target": 0.04116866885714286
       },
-      "has_setup": false,
-      "hypothesis_only": true,
+      "has_setup": true,
+      "hypothesis_only": false,
       "interval_minutes": 240,
-      "market": "XBT/EUR",
-      "observed_execution_filters": [],
+      "market": "SAPIEN/EUR",
+      "observed_execution_filters": [
+        "SPREAD",
+        "IMPACT",
+        "VOLUME"
+      ],
       "order_authorized": false,
-      "pair": "XBTEUR",
+      "pair": "SAPIENEUR",
       "perfect_timing_claim": false,
-      "quote_at": "2026-12-11T05:20:27+00:00",
+      "quote_at": "2026-12-11T05:25:27+00:00",
       "recipe": {
         "family": "trend",
         "fast": 20,
@@ -42,8 +46,8 @@
         "all_possible_outcomes": false,
         "block_bars": 6,
         "common_random_paths": true,
-        "estimated_loss_probability": 0.826171875,
-        "expected_shortfall_05_eur": -6.634517030532564,
+        "estimated_loss_probability": 0.77978515625,
+        "expected_shortfall_05_eur": -13.311387332376158,
         "fee_per_side": 0.008,
         "historical_bars": 360,
         "history_from": "2026-10-12T04:00:00+00:00",
@@ -55,68 +59,195 @@
           "Stop before target if both touched in a sampled bar; stops may be exceeded by gaps.",
           "No setup or order is authorized by these statistics. No parameters are optimized to improve this output."
         ],
-        "mean_net_pnl_eur": -3.845314395374822,
-        "median_net_pnl_eur": -6.634517030532564,
+        "mean_net_pnl_eur": -4.71894378255329,
+        "median_net_pnl_eur": -11.500461241012722,
         "method": "MOVING_BLOCK_BOOTSTRAP_OHLC_WITH_GAPS",
         "monte_carlo_sampling_interval_95": [
-          0.8091525837725745,
-          0.8419698478639676
+          0.7613234169130314,
+          0.7971992677093316
         ],
         "news_effects_modelled": false,
         "notional_eur": 100.0,
         "outcomes": {
           "STOP": {
-            "count": 1144,
-            "mean_net_pnl_eur": -6.634517030532564,
-            "probability": 0.55859375
+            "count": 1005,
+            "mean_net_pnl_eur": -12.53167533242545,
+            "probability": 0.49072265625
+          },
+          "TARGET": {
+            "count": 219,
+            "mean_net_pnl_eur": 23.672903590198697,
+            "probability": 0.10693359375
+          },
+          "TIME_LIMIT": {
+            "count": 824,
+            "mean_net_pnl_eur": -2.7359575774697538,
+            "probability": 0.40234375
+          }
+        },
+        "p05_net_pnl_eur": -12.443133779092365,
+        "p95_net_pnl_eur": 23.6729035901987,
+        "paths": 2048,
+        "plan": {
+          "entry_price": 0.032636526,
+          "exit_ratio": 0.9947186200523641,
+          "horizon_bars": 24,
+          "hypothesis_only": false,
+          "interval_minutes": 240,
+          "mid": 0.032465,
+          "stop": 0.029223668857142854,
+          "symbol": "SAPIEN",
+          "target": 0.04116866885714286
+        },
+        "predictive_guarantee": false,
+        "sample_max_net_pnl_eur": 23.6729035901987,
+        "sample_min_net_pnl_eur": -17.908343940837682,
+        "seed": 8227083597341515251,
+        "status": "COMPLETE",
+        "stress_tests": [
+          {
+            "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
+            "gap_return": -0.1,
+            "net_pnl_eur": -12.458267451627634,
+            "probability": null
+          },
+          {
+            "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
+            "gap_return": -0.3,
+            "net_pnl_eur": -32.089763573488185,
+            "probability": null
+          },
+          {
+            "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
+            "gap_return": 0.2,
+            "net_pnl_eur": 16.98897673116312,
+            "probability": null
+          },
+          {
+            "event": "NO_EXECUTABLE_LIQUIDITY",
+            "net_pnl_eur": null,
+            "probability": null
+          }
+        ],
+        "uncertainty_note": "Sampling interval describes Monte Carlo sampling error conditional on this model, not future market uncertainty.",
+        "version": "atlas-scenario-bootstrap-v1"
+      },
+      "status": "EXECUTION_FILTERS_FAILED",
+      "symbol": "SAPIEN"
+    },
+    {
+      "candle_at": "2026-12-11T00:00:00+00:00",
+      "checked_at": "2026-12-11T05:25:26+00:00",
+      "entry_plan": {
+        "entry_price": 43340.566380000004,
+        "exit_ratio": 0.9997942316990007,
+        "horizon_bars": 24,
+        "hypothesis_only": true,
+        "interval_minutes": 240,
+        "mid": 43331.65,
+        "stop": 41150.094951428575,
+        "symbol": "XBT",
+        "target": 48816.744951428576
+      },
+      "has_setup": false,
+      "hypothesis_only": true,
+      "interval_minutes": 240,
+      "market": "XBT/EUR",
+      "observed_execution_filters": [],
+      "order_authorized": false,
+      "pair": "XBTEUR",
+      "perfect_timing_claim": false,
+      "quote_at": "2026-12-11T05:25:27+00:00",
+      "recipe": {
+        "family": "trend",
+        "fast": 20,
+        "max_hold_bars": 24,
+        "momentum": 3,
+        "slow": 50,
+        "stop_atr": 2.0,
+        "target_atr": 5.0,
+        "trend_filter": false,
+        "volume_filter": false
+      },
+      "scenarios": {
+        "all_possible_outcomes": false,
+        "block_bars": 6,
+        "common_random_paths": true,
+        "estimated_loss_probability": 0.82666015625,
+        "expected_shortfall_05_eur": -6.633038295024662,
+        "fee_per_side": 0.008,
+        "historical_bars": 360,
+        "history_from": "2026-10-12T04:00:00+00:00",
+        "history_to": "2026-12-11T04:00:00+00:00",
+        "limitations": [
+          "Only sampled historical return paths, not every possible future.",
+          "Unseen crises, regime changes and current news are not assigned invented probabilities.",
+          "Future spread/depth are unknown; current observed exit friction is held constant in the simulation.",
+          "Stop before target if both touched in a sampled bar; stops may be exceeded by gaps.",
+          "No setup or order is authorized by these statistics. No parameters are optimized to improve this output."
+        ],
+        "mean_net_pnl_eur": -3.8520295802767395,
+        "median_net_pnl_eur": -6.633038295024662,
+        "method": "MOVING_BLOCK_BOOTSTRAP_OHLC_WITH_GAPS",
+        "monte_carlo_sampling_interval_95": [
+          0.8096581122097847,
+          0.8424390536058538
+        ],
+        "news_effects_modelled": false,
+        "notional_eur": 100.0,
+        "outcomes": {
+          "STOP": {
+            "count": 1147,
+            "mean_net_pnl_eur": -6.633038295024662,
+            "probability": 0.56005859375
           },
           "TARGET": {
             "count": 22,
-            "mean_net_pnl_eur": 10.914048008625315,
+            "mean_net_pnl_eur": 10.911152983454667,
             "probability": 0.0107421875
           },
           "TIME_LIMIT": {
-            "count": 882,
-            "mean_net_pnl_eur": -0.5957204705080947,
-            "probability": 0.4306640625
+            "count": 879,
+            "mean_net_pnl_eur": -0.5926132214442291,
+            "probability": 0.42919921875
           }
         },
-        "p05_net_pnl_eur": -6.634517030532564,
-        "p95_net_pnl_eur": 4.25857691069939,
+        "p05_net_pnl_eur": -6.633038295024662,
+        "p95_net_pnl_eur": 4.2590622473419275,
         "paths": 2048,
         "plan": {
-          "entry_price": 43329.6642,
-          "exit_ratio": 0.9997919223280354,
+          "entry_price": 43340.566380000004,
+          "exit_ratio": 0.9997942316990007,
           "horizon_bars": 24,
           "hypothesis_only": true,
           "interval_minutes": 240,
-          "mid": 43320.65,
-          "stop": 41139.19277142857,
+          "mid": 43331.65,
+          "stop": 41150.094951428575,
           "symbol": "XBT",
-          "target": 48805.84277142857
+          "target": 48816.744951428576
         },
         "predictive_guarantee": false,
-        "sample_max_net_pnl_eur": 10.914048008625315,
-        "sample_min_net_pnl_eur": -6.634517030532564,
+        "sample_max_net_pnl_eur": 10.91115298345467,
+        "sample_min_net_pnl_eur": -6.633038295024662,
         "seed": 9405316430751045612,
         "status": "COMPLETE",
         "stress_tests": [
           {
             "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
             "gap_return": -0.1,
-            "net_pnl_eur": -11.557146908071346,
+            "net_pnl_eur": -11.556734634957024,
             "probability": null
           },
           {
             "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
             "gap_return": -0.3,
-            "net_pnl_eur": -31.388892039611036,
+            "net_pnl_eur": -31.388571382744345,
             "probability": null
           },
           {
             "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
             "gap_return": 0.2,
-            "net_pnl_eur": 10.9140480086253,
+            "net_pnl_eur": 10.911152983454684,
             "probability": null
           },
           {
@@ -133,17 +264,17 @@
     },
     {
       "candle_at": "2026-12-11T00:00:00+00:00",
-      "checked_at": "2026-12-11T05:20:27+00:00",
+      "checked_at": "2026-12-11T05:25:26+00:00",
       "entry_plan": {
-        "entry_price": 1345.0424997960008,
-        "exit_ratio": 0.9997635252738052,
+        "entry_price": 1344.908928,
+        "exit_ratio": 0.9997962113668052,
         "horizon_bars": 24,
         "hypothesis_only": true,
         "interval_minutes": 240,
-        "mid": 1344.73,
-        "stop": 1276.2367855102866,
+        "mid": 1344.6350000000002,
+        "stop": 1276.1032137142859,
         "symbol": "ETH",
-        "target": 1517.0567855102865
+        "target": 1516.9232137142858
       },
       "has_setup": false,
       "hypothesis_only": true,
@@ -153,7 +284,7 @@
       "order_authorized": false,
       "pair": "ETHEUR",
       "perfect_timing_claim": false,
-      "quote_at": "2026-12-11T05:20:27+00:00",
+      "quote_at": "2026-12-11T05:25:27+00:00",
       "recipe": {
         "family": "trend",
         "fast": 20,
@@ -169,8 +300,8 @@
         "all_possible_outcomes": false,
         "block_bars": 6,
         "common_random_paths": true,
-        "estimated_loss_probability": 0.826171875,
-        "expected_shortfall_05_eur": -6.6968390920200696,
+        "estimated_loss_probability": 0.82568359375,
+        "expected_shortfall_05_eur": -6.694266387272364,
         "fee_per_side": 0.008,
         "historical_bars": 360,
         "history_from": "2026-10-12T04:00:00+00:00",
@@ -182,68 +313,68 @@
           "Stop before target if both touched in a sampled bar; stops may be exceeded by gaps.",
           "No setup or order is authorized by these statistics. No parameters are optimized to improve this output."
         ],
-        "mean_net_pnl_eur": -4.02249604893603,
-        "median_net_pnl_eur": -6.69683909202007,
+        "mean_net_pnl_eur": -4.018702043845693,
+        "median_net_pnl_eur": -6.694266387272364,
         "method": "MOVING_BLOCK_BOOTSTRAP_OHLC_WITH_GAPS",
         "monte_carlo_sampling_interval_95": [
-          0.8091525837725745,
-          0.8419698478639676
+          0.8086471025367481,
+          0.8415005949206973
         ],
         "news_effects_modelled": false,
         "notional_eur": 100.0,
         "outcomes": {
           "STOP": {
             "count": 1337,
-            "mean_net_pnl_eur": -6.6968390920200696,
+            "mean_net_pnl_eur": -6.694266387272364,
             "probability": 0.65283203125
           },
           "TARGET": {
             "count": 57,
-            "mean_net_pnl_eur": 11.059993705115348,
+            "mean_net_pnl_eur": 11.064910554735661,
             "probability": 0.02783203125
           },
           "TIME_LIMIT": {
             "count": 654,
-            "mean_net_pnl_eur": 0.1302481905478152,
+            "mean_net_pnl_eur": 0.1364410892465458,
             "probability": 0.3193359375
           }
         },
-        "p05_net_pnl_eur": -6.69683909202007,
-        "p95_net_pnl_eur": 6.1317852878368395,
+        "p05_net_pnl_eur": -6.694266387272364,
+        "p95_net_pnl_eur": 6.138346430069547,
         "paths": 2048,
         "plan": {
-          "entry_price": 1345.0424997960008,
-          "exit_ratio": 0.9997635252738052,
+          "entry_price": 1344.908928,
+          "exit_ratio": 0.9997962113668052,
           "horizon_bars": 24,
           "hypothesis_only": true,
           "interval_minutes": 240,
-          "mid": 1344.73,
-          "stop": 1276.2367855102866,
+          "mid": 1344.6350000000002,
+          "stop": 1276.1032137142859,
           "symbol": "ETH",
-          "target": 1517.0567855102865
+          "target": 1516.9232137142858
         },
         "predictive_guarantee": false,
-        "sample_max_net_pnl_eur": 11.059993705115346,
-        "sample_min_net_pnl_eur": -6.69683909202007,
+        "sample_max_net_pnl_eur": 11.064910554735661,
+        "sample_min_net_pnl_eur": -6.694266387272364,
         "seed": 5250689395533956869,
         "status": "COMPLETE",
         "stress_tests": [
           {
             "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
             "gap_return": -0.1,
-            "net_pnl_eur": -11.561850383843904,
+            "net_pnl_eur": -11.556374891307797,
             "probability": null
           },
           {
             "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
             "gap_return": -0.3,
-            "net_pnl_eur": -31.39255029854526,
+            "net_pnl_eur": -31.38829158212829,
             "probability": null
           },
           {
             "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
             "gap_return": 0.2,
-            "net_pnl_eur": 11.059993705115346,
+            "net_pnl_eur": 11.064910554735661,
             "probability": null
           },
           {
@@ -257,161 +388,34 @@
       },
       "status": "WAIT_FOR_SETUP",
       "symbol": "ETH"
-    },
-    {
-      "candle_at": "2026-12-11T00:00:00+00:00",
-      "checked_at": "2026-12-11T05:20:27+00:00",
-      "entry_plan": {
-        "entry_price": 53.650728,
-        "exit_ratio": 0.9997067959354898,
-        "horizon_bars": 24,
-        "hypothesis_only": true,
-        "interval_minutes": 240,
-        "mid": 53.635000000000005,
-        "stop": 50.99644228571429,
-        "symbol": "SOL",
-        "target": 60.28644228571429
-      },
-      "has_setup": false,
-      "hypothesis_only": true,
-      "interval_minutes": 240,
-      "market": "SOL/EUR",
-      "observed_execution_filters": [],
-      "order_authorized": false,
-      "pair": "SOLEUR",
-      "perfect_timing_claim": false,
-      "quote_at": "2026-12-11T05:20:27+00:00",
-      "recipe": {
-        "family": "trend",
-        "fast": 20,
-        "max_hold_bars": 24,
-        "momentum": 3,
-        "slow": 50,
-        "stop_atr": 2.0,
-        "target_atr": 5.0,
-        "trend_filter": false,
-        "volume_filter": false
-      },
-      "scenarios": {
-        "all_possible_outcomes": false,
-        "block_bars": 6,
-        "common_random_paths": true,
-        "estimated_loss_probability": 0.8076171875,
-        "expected_shortfall_05_eur": -6.5354114520345945,
-        "fee_per_side": 0.008,
-        "historical_bars": 360,
-        "history_from": "2026-10-12T04:00:00+00:00",
-        "history_to": "2026-12-11T04:00:00+00:00",
-        "limitations": [
-          "Only sampled historical return paths, not every possible future.",
-          "Unseen crises, regime changes and current news are not assigned invented probabilities.",
-          "Future spread/depth are unknown; current observed exit friction is held constant in the simulation.",
-          "Stop before target if both touched in a sampled bar; stops may be exceeded by gaps.",
-          "No setup or order is authorized by these statistics. No parameters are optimized to improve this output."
-        ],
-        "mean_net_pnl_eur": -3.8079444720189577,
-        "median_net_pnl_eur": -6.5354114520345945,
-        "method": "MOVING_BLOCK_BOOTSTRAP_OHLC_WITH_GAPS",
-        "monte_carlo_sampling_interval_95": [
-          0.7899761378748931,
-          0.8241063949559773
-        ],
-        "news_effects_modelled": false,
-        "notional_eur": 100.0,
-        "outcomes": {
-          "STOP": {
-            "count": 1356,
-            "mean_net_pnl_eur": -6.5354114520345945,
-            "probability": 0.662109375
-          },
-          "TARGET": {
-            "count": 79,
-            "mean_net_pnl_eur": 10.636728178888536,
-            "probability": 0.03857421875
-          },
-          "TIME_LIMIT": {
-            "count": 613,
-            "mean_net_pnl_eur": 0.36385990886115904,
-            "probability": 0.29931640625
-          }
-        },
-        "p05_net_pnl_eur": -6.5354114520345945,
-        "p95_net_pnl_eur": 6.907814634084817,
-        "paths": 2048,
-        "plan": {
-          "entry_price": 53.650728,
-          "exit_ratio": 0.9997067959354898,
-          "horizon_bars": 24,
-          "hypothesis_only": true,
-          "interval_minutes": 240,
-          "mid": 53.635000000000005,
-          "stop": 50.99644228571429,
-          "symbol": "SOL",
-          "target": 60.28644228571429
-        },
-        "predictive_guarantee": false,
-        "sample_max_net_pnl_eur": 10.636728178888532,
-        "sample_min_net_pnl_eur": -6.5354114520345945,
-        "seed": 10926483756150800016,
-        "status": "COMPLETE",
-        "stress_tests": [
-          {
-            "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
-            "gap_return": -0.1,
-            "net_pnl_eur": -11.572342497943367,
-            "probability": null
-          },
-          {
-            "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
-            "gap_return": -0.3,
-            "net_pnl_eur": -31.400710831733733,
-            "probability": null
-          },
-          {
-            "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
-            "gap_return": 0.2,
-            "net_pnl_eur": 10.636728178888532,
-            "probability": null
-          },
-          {
-            "event": "NO_EXECUTABLE_LIQUIDITY",
-            "net_pnl_eur": null,
-            "probability": null
-          }
-        ],
-        "uncertainty_note": "Sampling interval describes Monte Carlo sampling error conditional on this model, not future market uncertainty.",
-        "version": "atlas-scenario-bootstrap-v1"
-      },
-      "status": "WAIT_FOR_SETUP",
-      "symbol": "SOL"
     }
   ],
   "events": [
     {
       "agent": "SCANNER",
-      "at": "2026-12-11T05:20:27+00:00",
+      "at": "2026-12-11T05:25:26+00:00",
       "count": 12
     },
     {
       "agent": "NEWS",
-      "at": "2026-12-11T05:20:27+00:00",
+      "at": "2026-12-11T05:25:26+00:00",
       "count": 1
     },
     {
       "agent": "ENTRY",
-      "at": "2026-12-11T05:20:27+00:00",
+      "at": "2026-12-11T05:25:27+00:00",
       "count": 3
     },
     {
       "agent": "SCENARIOS",
-      "at": "2026-12-11T05:20:27+00:00",
+      "at": "2026-12-11T05:25:27+00:00",
       "count": 6144
     }
   ],
-  "generated_at": "2026-12-11T05:20:27+00:00",
+  "generated_at": "2026-12-11T05:25:27+00:00",
   "llm_enabled": false,
   "news": {
-    "checked_at": "2026-12-11T05:20:27+00:00",
+    "checked_at": "2026-12-11T05:25:26+00:00",
     "items": [
       {
         "published_at": "2026-12-11T05:09:14+00:00",
@@ -477,29 +481,153 @@
     "chart_budget_per_check": 12,
     "chart_universe": 1928,
     "charts_this_check": 12,
-    "checked_at": "2026-12-11T05:20:27+00:00",
+    "checked_at": "2026-12-11T05:25:26+00:00",
     "count_note": "Chart = actual asset/timeframe series inspected; universe size is not processed count.",
     "errors": {},
-    "fresh_charts": 269,
-    "fresh_setup_charts": 20,
+    "fresh_charts": 281,
+    "fresh_setup_charts": 23,
     "markets_in_universe": 482,
     "recent_charts": [
       {
         "candle_t": 1796860800,
-        "checked_at": 1796966426,
-        "history_bars": 720,
+        "checked_at": 1796966726,
+        "history_bars": 269,
         "interval_minutes": 1440,
-        "market": "SAMO/EUR",
-        "pair": "SAMOEUR",
+        "market": "SAUCE/EUR",
+        "pair": "SAUCEEUR",
         "setups": [],
-        "symbol": "SAMO",
-        "ticker_key": "SAMOEUR"
+        "symbol": "SAUCE",
+        "ticker_key": "SAUCEEUR"
       },
       {
         "candle_t": 1796965200,
-        "checked_at": 1796966426,
+        "checked_at": 1796966726,
         "history_bars": 720,
         "interval_minutes": 15,
+        "market": "SC/EUR",
+        "pair": "SCEUR",
+        "setups": [],
+        "symbol": "SC",
+        "ticker_key": "SCEUR"
+      },
+      {
+        "candle_t": 1796947200,
+        "checked_at": 1796966725,
+        "history_bars": 720,
+        "interval_minutes": 240,
+        "market": "SAUCE/EUR",
+        "pair": "SAUCEEUR",
+        "setups": [],
+        "symbol": "SAUCE",
+        "ticker_key": "SAUCEEUR"
+      },
+      {
+        "candle_t": 1796961600,
+        "checked_at": 1796966725,
+        "history_bars": 720,
+        "interval_minutes": 60,
+        "market": "SAUCE/EUR",
+        "pair": "SAUCEEUR",
+        "setups": [],
+        "symbol": "SAUCE",
+        "ticker_key": "SAUCEEUR"
+      },
+      {
+        "candle_t": 1796860800,
+        "checked_at": 1796966724,
+        "history_bars": 478,
+        "interval_minutes": 1440,
+        "market": "SAPIEN/EUR",
+        "pair": "SAPIENEUR",
+        "setups": [],
+        "symbol": "SAPIEN",
+        "ticker_key": "SAPIENEUR"
+      },
+      {
+        "candle_t": 1796965200,
+        "checked_at": 1796966724,
+        "history_bars": 720,
+        "interval_minutes": 15,
+        "market": "SAUCE/EUR",
+        "pair": "SAUCEEUR",
+        "setups": [],
+        "symbol": "SAUCE",
+        "ticker_key": "SAUCEEUR"
+      },
+      {
+        "candle_t": 1796965200,
+        "checked_at": 1796966723,
+        "history_bars": 720,
+        "interval_minutes": 15,
+        "market": "SAPIEN/EUR",
+        "pair": "SAPIENEUR",
+        "setups": [
+          {
+            "family": "trend",
+            "fast": 20,
+            "max_hold_bars": 24,
+            "momentum": 3,
+            "slow": 50,
+            "stop_atr": 2.0,
+            "target_atr": 5.0,
+            "trend_filter": false,
+            "volume_filter": false
+          }
+        ],
+        "symbol": "SAPIEN",
+        "ticker_key": "SAPIENEUR"
+      },
+      {
+        "candle_t": 1796947200,
+        "checked_at": 1796966723,
+        "history_bars": 720,
+        "interval_minutes": 240,
+        "market": "SAPIEN/EUR",
+        "pair": "SAPIENEUR",
+        "setups": [
+          {
+            "family": "trend",
+            "fast": 20,
+            "max_hold_bars": 24,
+            "momentum": 3,
+            "slow": 50,
+            "stop_atr": 2.0,
+            "target_atr": 5.0,
+            "trend_filter": false,
+            "volume_filter": false
+          }
+        ],
+        "symbol": "SAPIEN",
+        "ticker_key": "SAPIENEUR"
+      },
+      {
+        "candle_t": 1796961600,
+        "checked_at": 1796966723,
+        "history_bars": 720,
+        "interval_minutes": 60,
+        "market": "SAPIEN/EUR",
+        "pair": "SAPIENEUR",
+        "setups": [
+          {
+            "family": "trend",
+            "fast": 20,
+            "max_hold_bars": 24,
+            "momentum": 3,
+            "slow": 50,
+            "stop_atr": 2.0,
+            "target_atr": 5.0,
+            "trend_filter": false,
+            "volume_filter": false
+          }
+        ],
+        "symbol": "SAPIEN",
+        "ticker_key": "SAPIENEUR"
+      },
+      {
+        "candle_t": 1796860800,
+        "checked_at": 1796966722,
+        "history_bars": 720,
+        "interval_minutes": 1440,
         "market": "SAND/EUR",
         "pair": "SANDEUR",
         "setups": [],
@@ -507,124 +635,26 @@
         "ticker_key": "SANDEUR"
       },
       {
-        "candle_t": 1796965200,
-        "checked_at": 1796966425,
-        "history_bars": 720,
-        "interval_minutes": 15,
-        "market": "SAMO/EUR",
-        "pair": "SAMOEUR",
-        "setups": [],
-        "symbol": "SAMO",
-        "ticker_key": "SAMOEUR"
-      },
-      {
         "candle_t": 1796947200,
-        "checked_at": 1796966425,
+        "checked_at": 1796966722,
         "history_bars": 720,
         "interval_minutes": 240,
-        "market": "SAMO/EUR",
-        "pair": "SAMOEUR",
+        "market": "SAND/EUR",
+        "pair": "SANDEUR",
         "setups": [],
-        "symbol": "SAMO",
-        "ticker_key": "SAMOEUR"
+        "symbol": "SAND",
+        "ticker_key": "SANDEUR"
       },
       {
         "candle_t": 1796961600,
-        "checked_at": 1796966425,
+        "checked_at": 1796966721,
         "history_bars": 720,
         "interval_minutes": 60,
-        "market": "SAMO/EUR",
-        "pair": "SAMOEUR",
+        "market": "SAND/EUR",
+        "pair": "SANDEUR",
         "setups": [],
-        "symbol": "SAMO",
-        "ticker_key": "SAMOEUR"
-      },
-      {
-        "candle_t": 1796860800,
-        "checked_at": 1796966424,
-        "history_bars": 533,
-        "interval_minutes": 1440,
-        "market": "SAHARA/EUR",
-        "pair": "SAHARAEUR",
-        "setups": [],
-        "symbol": "SAHARA",
-        "ticker_key": "SAHARAEUR"
-      },
-      {
-        "candle_t": 1796947200,
-        "checked_at": 1796966424,
-        "history_bars": 720,
-        "interval_minutes": 240,
-        "market": "SAHARA/EUR",
-        "pair": "SAHARAEUR",
-        "setups": [],
-        "symbol": "SAHARA",
-        "ticker_key": "SAHARAEUR"
-      },
-      {
-        "candle_t": 1796965200,
-        "checked_at": 1796966423,
-        "history_bars": 720,
-        "interval_minutes": 15,
-        "market": "SAHARA/EUR",
-        "pair": "SAHARAEUR",
-        "setups": [
-          {
-            "family": "breakout",
-            "lookback": 20,
-            "max_hold_bars": 24,
-            "stop_atr": 2.0,
-            "target_atr": 5.0,
-            "trend_filter": false,
-            "volume_filter": false
-          }
-        ],
-        "symbol": "SAHARA",
-        "ticker_key": "SAHARAEUR"
-      },
-      {
-        "candle_t": 1796961600,
-        "checked_at": 1796966423,
-        "history_bars": 720,
-        "interval_minutes": 60,
-        "market": "SAHARA/EUR",
-        "pair": "SAHARAEUR",
-        "setups": [],
-        "symbol": "SAHARA",
-        "ticker_key": "SAHARAEUR"
-      },
-      {
-        "candle_t": 1796860800,
-        "checked_at": 1796966422,
-        "history_bars": 720,
-        "interval_minutes": 1440,
-        "market": "SAGA/EUR",
-        "pair": "SAGAEUR",
-        "setups": [],
-        "symbol": "SAGA",
-        "ticker_key": "SAGAEUR"
-      },
-      {
-        "candle_t": 1796947200,
-        "checked_at": 1796966422,
-        "history_bars": 720,
-        "interval_minutes": 240,
-        "market": "SAGA/EUR",
-        "pair": "SAGAEUR",
-        "setups": [],
-        "symbol": "SAGA",
-        "ticker_key": "SAGAEUR"
-      },
-      {
-        "candle_t": 1796961600,
-        "checked_at": 1796966422,
-        "history_bars": 720,
-        "interval_minutes": 60,
-        "market": "SAGA/EUR",
-        "pair": "SAGAEUR",
-        "setups": [],
-        "symbol": "SAGA",
-        "ticker_key": "SAGAEUR"
+        "symbol": "SAND",
+        "ticker_key": "SANDEUR"
       }
     ],
     "status": "COMPLETE",
