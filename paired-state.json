@@ -1,14 +1,34 @@
 {
   "accounts": {
     "control": {
-      "cash": 994.414305134562,
-      "equity": 994.414305134562,
+      "cash": 893.6143051345621,
+      "equity": 992.7517529750282,
       "equity_stale": false,
-      "last_action": "PAPER_SELL_STOP",
+      "last_action": "PAPER_BUY_BTC",
       "last_signal_t": null,
-      "max_drawdown_pct": 0.5585694865437918,
+      "max_drawdown_pct": 0.7248247024971732,
       "peak": 1000.0,
-      "position": null,
+      "position": {
+        "cost_total": 100.8,
+        "entry_at": 1797091229,
+        "entry_context": {
+          "atr": 771.1785714285725,
+          "c": 44638.9,
+          "rsi": 50.18756036748359,
+          "sma20": 44267.17,
+          "sma50": 43464.628
+        },
+        "entry_fee": 0.8,
+        "entry_notional": 100.0,
+        "entry_price": 44648.22786,
+        "lane": "PAIRED_CONTROL_PAPER",
+        "qty": 0.002239730551312412,
+        "signal_t": 1797076800,
+        "stop": 43105.870717142854,
+        "symbol": "BTC",
+        "target": 48504.12071714286,
+        "trial_id": "aff5233853ff096d1c83"
+      },
       "started_at": 1794832584,
       "status": "PAPER_RESEARCH",
       "trades": [
@@ -47,7 +67,7 @@
       "trades": []
     }
   },
-  "active_trial": null,
+  "active_trial": 1,
   "benchmark": {
     "cost": 100.8,
     "entry_price": 58182.33414,
@@ -55,17 +75,9 @@
     "started_at": 1794832585
   },
   "benchmark_stale": false,
-  "buy_hold_pnl_eur": -24.681002505548506,
+  "buy_hold_pnl_eur": -24.72344813823929,
   "cache": {
     "BTC": [
-      {
-        "c": 54365.0,
-        "h": 54419.1,
-        "l": 53992.0,
-        "o": 54315.8,
-        "t": 1786708800,
-        "v": 95.99347334
-      },
       {
         "c": 54378.3,
         "h": 54647.8,
@@ -5817,15 +5829,23 @@
         "o": 44063.6,
         "t": 1797062400,
         "v": 80.74468301
+      },
+      {
+        "c": 44638.9,
+        "h": 44826.8,
+        "l": 44151.5,
+        "o": 44250.1,
+        "t": 1797076800,
+        "v": 111.119476
       }
     ]
   },
-  "checked_at": 1797090930,
-  "cycles": 7211,
+  "checked_at": 1797091229,
+  "cycles": 7212,
   "errors": {},
-  "last_action": "WAITING_FOR_NEXT_SIGNAL_CANDLE",
-  "last_evaluated_candle": 1797062400,
-  "last_slot": 5990303,
+  "last_action": "BASE_ENTERED_FILTER_VETO",
+  "last_evaluated_candle": 1797076800,
+  "last_slot": 5990304,
   "market_started_at": 1794832585,
   "paper_only": true,
   "policy_hash": "e1ef85343f301bb391dda46e4d39325987bde3463ab1fded23133b1e32f1efff",
@@ -6045,6 +6065,124 @@
       "opened_at": 1796215832,
       "paired_delta_eur": 5.585694865437972,
       "signal_candle_t": 1796198400
+    },
+    {
+      "analysis": {
+        "complete_inputs": true,
+        "decision": "VETO",
+        "evaluated_at": 1797091229,
+        "input_hash": "23242474d54db72cd13f80bfbefa8ce06852f27697ea716528bfe3dd4543223d",
+        "news": {
+          "available": true,
+          "checked_at": "2026-12-12T16:00:27+00:00",
+          "hazards": [],
+          "rule": "Literal relevant-headline hazard screen; not a news sentiment model",
+          "sources_available": 4
+        },
+        "reasons": [
+          "NONPOSITIVE_MODEL_MEAN",
+          "HIGH_MODEL_LOSS_FRACTION"
+        ],
+        "scenarios": {
+          "all_possible_outcomes": false,
+          "block_bars": 6,
+          "common_random_paths": true,
+          "estimated_loss_probability": 0.84912109375,
+          "expected_shortfall_05_eur": -5.057031671071826,
+          "fee_per_side": 0.008,
+          "historical_bars": 360,
+          "history_from": "2026-10-13T16:00:00+00:00",
+          "history_to": "2026-12-12T16:00:00+00:00",
+          "limitations": [
+            "Only sampled historical return paths, not every possible future.",
+            "Unseen crises, regime changes and current news are not assigned invented probabilities.",
+            "Future spread/depth are unknown; current observed exit friction is held constant in the simulation.",
+            "Stop before target if both touched in a sampled bar; stops may be exceeded by gaps.",
+            "No setup or order is authorized by these statistics. No parameters are optimized to improve this output."
+          ],
+          "mean_net_pnl_eur": -3.221996226647823,
+          "median_net_pnl_eur": -5.057031671071826,
+          "method": "MOVING_BLOCK_BOOTSTRAP_OHLC_WITH_GAPS",
+          "monte_carlo_sampling_interval_95": [
+            0.8329663981491146,
+            0.8639685399049685
+          ],
+          "news_effects_modelled": false,
+          "notional_eur": 100.0,
+          "outcomes": {
+            "STOP": {
+              "count": 1428,
+              "mean_net_pnl_eur": -5.057031671071826,
+              "probability": 0.697265625
+            },
+            "TARGET": {
+              "count": 117,
+              "mean_net_pnl_eur": 6.933086384381154,
+              "probability": 0.05712890625
+            },
+            "TIME_LIMIT": {
+              "count": 503,
+              "mean_net_pnl_eur": -0.3745092502122667,
+              "probability": 0.24560546875
+            }
+          },
+          "p05_net_pnl_eur": -5.057031671071826,
+          "p95_net_pnl_eur": 6.933086384381156,
+          "paths": 2048,
+          "plan": {
+            "entry_price": 44648.22786,
+            "exit_ratio": 0.9996846405722972,
+            "horizon_bars": 24,
+            "hypothesis_only": false,
+            "interval_minutes": 240,
+            "mid": 44634.15,
+            "stop": 43105.870717142854,
+            "symbol": "BTC",
+            "target": 48504.12071714286
+          },
+          "predictive_guarantee": false,
+          "sample_max_net_pnl_eur": 6.933086384381156,
+          "sample_min_net_pnl_eur": -5.057031671071826,
+          "seed": 1742742108434171000,
+          "status": "COMPLETE",
+          "stress_tests": [
+            {
+              "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
+              "gap_return": -0.1,
+              "net_pnl_eur": -11.576296943580417,
+              "probability": null
+            },
+            {
+              "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
+              "gap_return": -0.3,
+              "net_pnl_eur": -31.403786511673644,
+              "probability": null
+            },
+            {
+              "execution_assumption": "CURRENT_FRICTION_NOT_STRESSED_BOOK",
+              "gap_return": 0.2,
+              "net_pnl_eur": 6.93308638438117,
+              "probability": null
+            },
+            {
+              "event": "NO_EXECUTABLE_LIQUIDITY",
+              "net_pnl_eur": null,
+              "probability": null
+            }
+          ],
+          "uncertainty_note": "Sampling interval describes Monte Carlo sampling error conditional on this model, not future market uncertainty.",
+          "version": "atlas-scenario-bootstrap-v1"
+        },
+        "warning": "Conditional model evidence, not precise future probabilities"
+      },
+      "closed_at": null,
+      "control_pnl_eur": null,
+      "entry_price": 44648.22786,
+      "filtered_pnl_eur": null,
+      "id": "aff5233853ff096d1c83",
+      "opened_at": 1797091229,
+      "paired_delta_eur": null,
+      "signal_candle_t": 1797076800
     }
   ],
   "version": "atlas-paired-entry-v1"
